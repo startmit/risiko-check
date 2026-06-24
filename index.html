@@ -5,164 +5,340 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
   <title>Betriebsprüfungs-Risiko-Check | Zumsande</title>
-  <meta name="description" content="90 Sekunden. Keine Anmeldung. Finde heraus, wie gefährdet dein Unternehmen vor einer Betriebsprüfung wirklich ist."/>
+  <meta name="description" content="90 Sekunden. Keine Anmeldung. Eine nüchterne Einschätzung deiner Lage vor einer Betriebsprüfung."/>
   <meta name="robots" content="index, follow"/>
 
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Betriebsprüfungs-Risiko-Check | Zumsande"/>
-  <meta property="og:description" content="90 Sekunden. Keine Anmeldung. Sofortige Einschätzung deiner Lage vor einer Betriebsprüfung."/>
-  <meta property="og:url" content="https://zumsande.com/risiko-check"/>
-  <meta property="og:image" content="https://zumsande.com/og-image.jpg"/>
+  <meta property="og:description" content="90 Sekunden. Eine nüchterne Einschätzung deiner Lage vor einer Betriebsprüfung."/>
+  <meta property="og:url" content="https://meet.zumsande.com/risiko-check"/>
 
   <link rel="icon" href="favicon.ico" type="image/x-icon"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
 
   <style>
-    *{box-sizing:border-box;margin:0;padding:0}
+    *{box-sizing:border-box;margin:0;padding:0;border-radius:0 !important}
     :root{
-      --bg:#0e0e0e;--surface:#161616;--surface2:#1e1e1e;--surface3:#262626;
-      --gold:#c9963a;--gold2:#e8b96a;--gold-dim:rgba(201,150,58,.15);
-      --gold-border:rgba(201,150,58,.3);
-      --text:#f0ede8;--text2:#9e9790;--text3:#5e5b56;
-      --red:#e05252;--yellow:#e8b340;--green:#4caf82;
-      --radius:14px;--radius-sm:8px;
+      --bg:#0a0a0a;
+      --surface:#111111;
+      --surface2:#161616;
+      --surface3:#1f1f1f;
+      --line:#2a2a2a;
+      --line-strong:#3a3a3a;
+      --gold:#b8893a;
+      --gold2:#d4a754;
+      --gold-dim:rgba(184,137,58,.10);
+      --gold-line:rgba(184,137,58,.35);
+      --text:#ebe7df;
+      --text2:#8d877e;
+      --text3:#5a554e;
+      --red:#c94747;
+      --yellow:#d6a233;
+      --green:#3f9a72;
     }
-    body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Inter',system-ui,sans-serif;
+      font-size:15px;
+      line-height:1.55;
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+    }
     button,input,a{font-family:inherit}
-    button{-webkit-tap-highlight-color:transparent}
+    button{-webkit-tap-highlight-color:transparent;cursor:pointer}
 
-    .wrap{max-width:1100px;margin:0 auto;padding:40px 24px 60px}
+    .serif{font-family:'Playfair Display',serif}
+    .mono{font-family:'JetBrains Mono',monospace}
+
+    .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 48px}
+
+    /* TOP STRIP */
+    .topstrip{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:32px}
+    .ts-brand{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text2);font-weight:700}
+    .ts-brand b{color:var(--gold);font-weight:700}
+    .ts-doc{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
 
     /* HERO */
-    .hero{margin-bottom:44px}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--gold-border);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-    .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s ease infinite}
-    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-    .hero h1{font-size:clamp(26px,5vw,56px);font-weight:800;letter-spacing:-.04em;line-height:.96;max-width:780px;margin-bottom:16px}
-    .hero h1 em{font-style:normal;color:var(--gold)}
-    .hero-sub{color:var(--text2);font-size:15px;max-width:540px;line-height:1.6}
+    .hero{margin-bottom:40px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .eyebrow-line{display:inline-block;width:24px;height:1px;background:var(--gold)}
+    .eyebrow-dot{width:6px;height:6px;background:var(--gold);animation:pulse 2s ease infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(34px,5.5vw,68px);
+      font-weight:700;
+      letter-spacing:-.025em;
+      line-height:1.0;
+      max-width:880px;
+      margin-bottom:20px;
+    }
+    .hero h1 em{font-style:italic;color:var(--gold);font-weight:500}
+
+    .hero-sub{
+      color:var(--text2);
+      font-size:16px;
+      max-width:580px;
+      line-height:1.65;
+      border-left:2px solid var(--gold);
+      padding-left:16px;
+    }
 
     /* PROGRESS */
-    .progress-bar{display:flex;margin-bottom:36px;border:1px solid var(--surface3);border-radius:999px;overflow:hidden;background:var(--surface)}
-    .progress-step{flex:1;padding:10px 16px;font-size:12px;font-weight:700;text-align:center;color:var(--text3);transition:.2s;letter-spacing:.04em;text-transform:uppercase}
-    .progress-step.active{background:var(--gold);color:#1a0e00}
+    .progress-bar{display:flex;margin-bottom:32px;border:1px solid var(--line)}
+    .progress-step{
+      flex:1;padding:12px 16px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:11px;font-weight:700;
+      text-align:center;color:var(--text3);
+      transition:.2s;letter-spacing:.12em;text-transform:uppercase;
+      border-right:1px solid var(--line);
+    }
+    .progress-step:last-child{border-right:0}
+    .progress-step.active{background:var(--gold);color:#0a0a0a}
     .progress-step.done{background:var(--surface3);color:var(--gold)}
 
     /* GRID */
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-    @media(max-width:820px){.grid{grid-template-columns:1fr}}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
 
     /* CARD */
-    .card{background:var(--surface);border:1px solid var(--surface3);border-radius:20px;overflow:hidden}
-    .card-header{padding:24px 26px 20px;border-bottom:1px solid var(--surface3)}
-    .card-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
-    .card-title{font-size:20px;font-weight:700;letter-spacing:-.03em}
-    .card-body{padding:24px 26px 26px}
+    .card{background:var(--surface);border:1px solid var(--line)}
+    .card-header{padding:24px 28px 20px;border-bottom:1px solid var(--line);position:relative}
+    .card-header::before{
+      content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--gold);
+    }
+    .card-kicker{
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--gold);margin-bottom:8px;
+    }
+    .card-title{
+      font-family:'Playfair Display',serif;
+      font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.15;
+    }
+    .card-body{padding:28px}
 
     /* FIELDS */
-    .field{margin-bottom:26px}
-    .field-label{font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:4px}
-    .field-hint{font-size:13px;color:var(--text3);margin-bottom:12px;line-height:1.4}
+    .field{margin-bottom:30px}
+    .field-num{
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;color:var(--text3);letter-spacing:.12em;
+      margin-bottom:6px;font-weight:700;
+    }
+    .field-label{font-size:14px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px;color:var(--text)}
+    .field-hint{font-size:13px;color:var(--text3);margin-bottom:14px;line-height:1.5;font-style:italic}
 
     /* OPTIONS */
-    .options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .opt{background:var(--surface2);border:1px solid var(--surface3);border-radius:var(--radius-sm);padding:12px 8px;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer;transition:.15s ease;text-align:center;line-height:1.3}
-    .opt:hover{border-color:var(--gold-border);color:var(--text);background:var(--gold-dim)}
-    .opt.active{background:var(--gold);border-color:var(--gold);color:#1a0e00}
+    .options{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+    .opt{
+      background:transparent;border:0;border-right:1px solid var(--line);
+      padding:14px 8px;font-size:13px;font-weight:600;color:var(--text2);
+      transition:.15s ease;text-align:center;line-height:1.3;cursor:pointer;
+    }
+    .opt:last-child{border-right:0}
+    .opt:hover{color:var(--text);background:var(--gold-dim)}
+    .opt.active{background:var(--gold);color:#0a0a0a;font-weight:700}
 
     /* CHECKS */
-    .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .chk{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1px solid var(--surface3);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);transition:.15s;line-height:1.35;background:var(--surface2)}
-    .chk:hover{border-color:var(--gold-border);color:var(--text)}
-    .chk.checked{border-color:var(--gold-border);background:var(--gold-dim);color:var(--text)}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+    .chk{
+      display:flex;align-items:flex-start;gap:11px;
+      padding:13px 14px;
+      border-right:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);
+      transition:.15s;line-height:1.4;
+    }
+    .chk:nth-child(2n){border-right:0}
+    .chk:nth-last-child(-n+2){border-bottom:0}
+    .chk:hover{color:var(--text);background:var(--surface2)}
+    .chk.checked{background:var(--gold-dim);color:var(--text)}
     .chk input{display:none}
-    .chk-box{width:16px;height:16px;min-width:16px;border:1.5px solid var(--surface3);border-radius:4px;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+    .chk-box{
+      width:14px;height:14px;min-width:14px;
+      border:1.5px solid var(--line-strong);
+      margin-top:3px;display:flex;align-items:center;justify-content:center;
+      transition:.15s;flex-shrink:0;
+    }
     .chk.checked .chk-box{background:var(--gold);border-color:var(--gold)}
-    .chk-tick{width:10px;height:10px;display:none}
-    .chk.checked .chk-tick{display:block;fill:#1a0e00}
+    .chk-tick{width:9px;height:9px;display:none}
+    .chk.checked .chk-tick{display:block}
 
     /* CALC BUTTON */
-    .btn-calc{margin-top:8px;display:block;width:100%;padding:17px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:0;border-radius:var(--radius);font-size:16px;font-weight:800;color:#1a0e00;cursor:pointer;transition:.15s;letter-spacing:-.01em}
-    .btn-calc:hover{filter:brightness(1.08);transform:translateY(-1px)}
-    .btn-calc:active{transform:translateY(0)}
+    .btn-calc{
+      margin-top:8px;display:block;width:100%;padding:18px;
+      background:var(--gold);border:0;
+      font-family:inherit;font-size:14px;font-weight:700;color:#0a0a0a;
+      letter-spacing:.06em;text-transform:uppercase;transition:.15s;
+    }
+    .btn-calc:hover{background:var(--gold2)}
+    .btn-calc:active{transform:translateY(1px)}
+    .btn-calc::after{content:"→";margin-left:10px;transition:.2s}
+    .btn-calc:hover::after{margin-left:14px}
 
     /* RESULT CARD */
-    .result-card{background:var(--surface);border:1px solid var(--surface3);border-radius:20px;overflow:hidden;min-height:400px;display:flex;flex-direction:column}
+    .result-card{background:var(--surface);border:1px solid var(--line);min-height:520px;display:flex;flex-direction:column}
 
     /* PLACEHOLDER */
-    .placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px;text-align:center}
-    .ph-icon{width:64px;height:64px;border-radius:16px;background:var(--surface2);border:1px solid var(--surface3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px}
-    .ph-title{font-size:18px;font-weight:700;letter-spacing:-.03em;margin-bottom:8px}
-    .ph-text{font-size:14px;color:var(--text2);line-height:1.55;max-width:300px}
-    .ph-skeleton{margin-top:28px;width:100%;max-width:280px}
-    .ph-bar{height:8px;background:var(--surface3);border-radius:999px;margin-bottom:16px}
+    .placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;text-align:center}
+    .ph-icon{
+      width:72px;height:72px;background:var(--surface2);border:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;
+      margin:0 auto 24px;font-size:32px;color:var(--gold);
+    }
+    .ph-title{
+      font-family:'Playfair Display',serif;
+      font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;
+    }
+    .ph-text{font-size:14px;color:var(--text2);line-height:1.6;max-width:320px}
+    .ph-skeleton{margin-top:32px;width:100%;max-width:300px}
+    .ph-bar{height:8px;background:var(--surface3);margin-bottom:16px}
     .ph-blocks{display:flex;gap:8px}
-    .ph-block{flex:1;height:36px;background:var(--surface3);border-radius:6px}
+    .ph-block{flex:1;height:40px;background:var(--surface3)}
 
     /* RESULT */
     .result-hidden{display:none}
     .result-shown{display:flex;flex-direction:column;flex:1}
 
     /* GAUGE */
-    .gauge-wrap{background:var(--surface2);padding:26px 26px 20px;border-bottom:1px solid var(--surface3)}
-    .gauge-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
-    .gauge-status{font-size:22px;font-weight:800;letter-spacing:-.04em}
-    .gauge-pill{padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-    .pill-green{background:rgba(76,175,130,.15);color:var(--green);border:1px solid rgba(76,175,130,.3)}
-    .pill-yellow{background:rgba(232,179,64,.12);color:var(--yellow);border:1px solid rgba(232,179,64,.3)}
-    .pill-red{background:rgba(224,82,82,.12);color:var(--red);border:1px solid rgba(224,82,82,.3)}
-    .gauge-track{width:100%;height:8px;background:var(--surface3);border-radius:999px;overflow:hidden;margin-bottom:8px}
-    .gauge-fill{height:100%;border-radius:999px;transition:width .8s cubic-bezier(.4,0,.2,1)}
-    .gauge-nums{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);font-weight:700}
-    .score-display{margin-top:10px;font-size:13px;color:var(--text3)}
-    .score-display span{color:var(--text);font-weight:800}
-    .gauge-summary{font-size:14px;color:var(--text2);line-height:1.55;margin-top:14px}
+    .gauge-wrap{background:var(--surface2);padding:28px;border-bottom:1px solid var(--line);position:relative}
+    .gauge-wrap::before{
+      content:"BEFUND";
+      position:absolute;top:-1px;left:28px;background:var(--bg);padding:0 10px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700;
+      transform:translateY(-50%);
+    }
+    .gauge-label-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+    .gauge-status{
+      font-family:'Playfair Display',serif;
+      font-size:24px;font-weight:700;letter-spacing:-.025em;line-height:1.1;
+    }
+    .gauge-pill{
+      padding:5px 12px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+      border:1px solid;
+    }
+    .pill-green{color:var(--green);border-color:var(--green);background:rgba(63,154,114,.08)}
+    .pill-yellow{color:var(--yellow);border-color:var(--yellow);background:rgba(214,162,51,.08)}
+    .pill-red{color:var(--red);border-color:var(--red);background:rgba(201,71,71,.08)}
+    .gauge-track{width:100%;height:6px;background:var(--surface3);overflow:hidden;margin-bottom:8px;border:1px solid var(--line)}
+    .gauge-fill{height:100%;transition:width .9s cubic-bezier(.4,0,.2,1)}
+    .gauge-nums{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);font-weight:700;letter-spacing:.1em}
+    .score-display{margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text3);letter-spacing:.1em}
+    .score-display span{color:var(--text);font-weight:700;font-size:14px}
+    .gauge-summary{font-size:14px;color:var(--text2);line-height:1.65;margin-top:16px}
 
     /* METRICS */
-    .metrics{padding:20px 26px;display:grid;gap:10px}
-    .metric{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:var(--surface2);border:1px solid var(--surface3);border-radius:var(--radius-sm)}
-    .metric-name{font-size:13px;font-weight:700}
-    .metric-desc{font-size:12px;color:var(--text3);margin-top:2px;line-height:1.3}
-    .m-pill{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+    .metrics-title{
+      padding:20px 28px 6px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:700;
+    }
+    .metrics{padding:8px 28px 24px;display:grid;gap:0}
+    .metric{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:14px 0;border-bottom:1px dashed var(--line);
+    }
+    .metric:last-child{border-bottom:0}
+    .metric-name{font-size:14px;font-weight:600}
+    .metric-desc{font-size:12px;color:var(--text3);margin-top:3px;line-height:1.4;font-style:italic}
+    .m-pill{
+      padding:4px 10px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      white-space:nowrap;border:1px solid;
+    }
 
-    /* BRIDGE (emotional connector before CTA) */
-    .bridge{margin:0 26px 16px;padding:16px 18px;background:rgba(224,82,82,.06);border:1px solid rgba(224,82,82,.18);border-radius:var(--radius)}
-    .bridge.calm{background:rgba(76,175,130,.06);border-color:rgba(76,175,130,.18)}
-    .bridge.warn{background:rgba(232,179,64,.06);border-color:rgba(232,179,64,.2)}
-    .bridge-text{font-size:14px;line-height:1.55;color:var(--text2)}
-    .bridge-text strong{color:var(--text);display:block;margin-bottom:4px;font-size:15px}
+    /* BRIDGE */
+    .bridge{
+      margin:0 28px 18px;padding:20px 22px;
+      background:var(--surface2);
+      border-left:3px solid var(--red);
+    }
+    .bridge.calm{border-left-color:var(--green)}
+    .bridge.warn{border-left-color:var(--yellow)}
+    .bridge-text{font-size:14px;line-height:1.65;color:var(--text2)}
+    .bridge-text strong{
+      display:block;color:var(--text);
+      font-family:'Playfair Display',serif;
+      font-style:italic;font-weight:500;
+      font-size:18px;line-height:1.3;margin-bottom:8px;letter-spacing:-.01em;
+    }
 
     /* RECOMMENDATION */
-    .rec-box{margin:0 26px 16px;padding:18px;background:rgba(201,150,58,.07);border:1px solid var(--gold-border);border-radius:var(--radius)}
-    .rec-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-    .rec-text{font-size:14px;color:var(--text2);line-height:1.55}
+    .rec-box{margin:0 28px 18px;padding:20px;border:1px solid var(--gold-line);background:var(--gold-dim)}
+    .rec-title{
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--gold);margin-bottom:10px;
+    }
+    .rec-text{font-size:14px;color:var(--text);line-height:1.65}
 
-    /* CTA BLOCK */
-    .cta-block{margin:0 26px 26px;padding:22px;background:var(--surface2);border:1px solid var(--gold-border);border-radius:var(--radius);text-align:center}
-    .cta-block h3{font-size:17px;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
-    .cta-block p{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
-    .btn-cta{display:block;width:100%;padding:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:0;border-radius:var(--radius-sm);font-size:15px;font-weight:800;color:#1a0e00;cursor:pointer;text-decoration:none;transition:.15s;letter-spacing:-.01em}
-    .btn-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
-    .trust-row{display:flex;justify-content:center;gap:18px;margin-top:14px;flex-wrap:wrap}
-    .trust-item{font-size:12px;color:var(--text3);font-weight:600;display:flex;align-items:center;gap:5px}
-    .trust-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0}
+    /* CTA */
+    .cta-block{margin:0 28px 28px;padding:24px;background:var(--surface2);border:1px solid var(--gold-line);text-align:left}
+    .cta-block h3{
+      font-family:'Playfair Display',serif;
+      font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px;line-height:1.2;
+    }
+    .cta-block p{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.6}
+    .btn-cta{
+      display:block;width:100%;padding:17px;
+      background:var(--gold);border:0;
+      font-family:inherit;font-size:13px;font-weight:700;color:#0a0a0a;
+      letter-spacing:.08em;text-transform:uppercase;
+      text-decoration:none;transition:.15s;text-align:center;
+    }
+    .btn-cta:hover{background:var(--gold2)}
+    .btn-cta::after{content:" →";margin-left:6px}
+    .trust-row{display:flex;gap:0;margin-top:16px;flex-wrap:wrap;border:1px solid var(--line)}
+    .trust-item{
+      flex:1;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;color:var(--text3);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      padding:10px 6px;border-right:1px solid var(--line);text-align:center;
+    }
+    .trust-item:last-child{border-right:0}
+    .trust-dot{width:5px;height:5px;background:var(--green);flex-shrink:0}
 
-    /* LEGAL FOOTER */
-    .legal{margin-top:32px;padding-top:24px;border-top:1px solid var(--surface3);display:flex;flex-direction:column;align-items:center;gap:10px}
-    .legal-note{font-size:12px;color:var(--text3);text-align:center;line-height:1.6;max-width:640px}
-    .legal-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
-    .legal-links a{font-size:12px;color:var(--text3);text-decoration:none;font-weight:600}
-    .legal-links a:hover{color:var(--gold)}
+    /* LEGAL */
+    .legal{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+    .legal-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+    @media(max-width:680px){.legal-grid{grid-template-columns:1fr}}
+    .legal-note{
+      font-family:'JetBrains Mono',monospace;
+      font-size:11px;color:var(--text3);line-height:1.7;letter-spacing:.02em;
+    }
+    .legal-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+    .legal-links a{
+      font-family:'JetBrains Mono',monospace;
+      font-size:11px;color:var(--text2);text-decoration:none;font-weight:700;
+      letter-spacing:.1em;text-transform:uppercase;
+      border-bottom:1px solid var(--line);padding-bottom:2px;transition:.15s;
+    }
+    .legal-links a:hover{color:var(--gold);border-color:var(--gold)}
 
-    /* RESPONSIVE */
     @media(max-width:520px){
-      .options{grid-template-columns:1fr 1fr}
+      .wrap{padding:24px 18px 40px}
+      .options{grid-template-columns:1fr}
+      .opt{border-right:0;border-bottom:1px solid var(--line)}
+      .opt:last-child{border-bottom:0}
       .checks{grid-template-columns:1fr}
-      .hero h1{font-size:28px}
-      .card-body,.metrics,.gauge-wrap{padding-left:18px;padding-right:18px}
-      .rec-box,.cta-block,.bridge{margin-left:18px;margin-right:18px}
+      .chk{border-right:0;border-bottom:1px solid var(--line)}
+      .chk:last-child{border-bottom:0}
+      .hero h1{font-size:34px}
+      .card-body{padding:22px}
+      .gauge-wrap,.cta-block,.bridge,.rec-box,.metrics{margin-left:0;margin-right:0;padding-left:22px;padding-right:22px}
+      .gauge-wrap::before{left:22px}
+      .metrics-title{padding-left:22px}
+      .trust-item{font-size:9px}
     }
   </style>
 </head>
@@ -170,21 +346,28 @@
 
 <main class="wrap">
 
+  <!-- TOP STRIP -->
+  <div class="topstrip">
+    <div class="ts-brand">ZUMSANDE <b>//</b> Betriebsprüfungs-Hotline</div>
+    <div class="ts-doc">DOSSIER 01 / RISIKO-CHECK</div>
+  </div>
+
   <!-- HERO -->
   <header class="hero">
     <div class="eyebrow">
       <span class="eyebrow-dot"></span>
-      Betriebsprüfungs-Risiko-Check
+      <span class="eyebrow-line"></span>
+      Risiko-Befund in 90 Sekunden
     </div>
-    <h1>Wie gefährdet ist dein Unternehmen<br><em>wirklich, bevor der Prüfer klingelt?</em></h1>
+    <h1>Wie gefährdet ist dein Unternehmen <em>wirklich,</em><br>bevor der Prüfer klingelt?</h1>
     <p class="hero-sub">90 Sekunden. Keine Anmeldung. Eine nüchterne Einschätzung, damit du nicht erst reagierst, wenn es zu spät ist.</p>
   </header>
 
   <!-- PROGRESS -->
   <nav class="progress-bar" aria-label="Fortschritt">
-    <div class="progress-step active" id="ps1">1 — Situation</div>
-    <div class="progress-step" id="ps2">2 — Warnsignale</div>
-    <div class="progress-step" id="ps3">3 — Ergebnis</div>
+    <div class="progress-step active" id="ps1">01 / Lage</div>
+    <div class="progress-step" id="ps2">02 / Signale</div>
+    <div class="progress-step" id="ps3">03 / Befund</div>
   </nav>
 
   <!-- GRID -->
@@ -193,24 +376,26 @@
     <!-- INPUT -->
     <section class="card" aria-label="Eingabe">
       <div class="card-header">
-        <div class="card-kicker">Deine aktuelle Lage</div>
-        <div class="card-title">Vier Fragen. Sei ehrlich zu dir selbst.</div>
+        <div class="card-kicker">Sektion A / Standort</div>
+        <div class="card-title">Vier Fragen.<br>Sei ehrlich zu dir selbst.</div>
       </div>
       <div class="card-body">
 
         <div class="field">
+          <div class="field-num">01</div>
           <div class="field-label">Betriebsprüfung</div>
           <div class="field-hint">Wie nah ist das Thema bereits an deinem Unternehmen?</div>
           <div class="options" data-group="audit" role="radiogroup" aria-label="Betriebsprüfung">
             <button class="opt active" data-v="none" aria-pressed="true">Kein Anlass</button>
             <button class="opt" data-v="signals" aria-pressed="false">Erste Signale</button>
-            <button class="opt" data-v="announced" aria-pressed="false">Bereits angekündigt</button>
+            <button class="opt" data-v="announced" aria-pressed="false">Angekündigt</button>
           </div>
         </div>
 
         <div class="field">
+          <div class="field-num">02</div>
           <div class="field-label">Zahlenklarheit</div>
-          <div class="field-hint">Könntest du morgen jede Zahl sicher erklären — ohne zu zögern?</div>
+          <div class="field-hint">Könntest du morgen jede Zahl sicher erklären, ohne zu zögern?</div>
           <div class="options" data-group="clarity" role="radiogroup" aria-label="Zahlenklarheit">
             <button class="opt active" data-v="clear" aria-pressed="true">Ja, klar</button>
             <button class="opt" data-v="partial" aria-pressed="false">Teilweise</button>
@@ -219,8 +404,9 @@
         </div>
 
         <div class="field">
+          <div class="field-num">03</div>
           <div class="field-label">Buchhaltungszustand</div>
-          <div class="field-hint">Belege, Abläufe, Zuständigkeiten — wie sauber ist das wirklich?</div>
+          <div class="field-hint">Belege, Abläufe, Zuständigkeiten. Wie sauber ist das wirklich?</div>
           <div class="options" data-group="bk" role="radiogroup" aria-label="Buchhaltungszustand">
             <button class="opt active" data-v="stable" aria-pressed="true">Stabil</button>
             <button class="opt" data-v="mixed" aria-pressed="false">Lückenhaft</button>
@@ -229,8 +415,9 @@
         </div>
 
         <div class="field">
+          <div class="field-num">04</div>
           <div class="field-label">Dein Handlungsmodus</div>
-          <div class="field-hint">Führst du die Lage aktiv — oder reagierst du nur noch auf das, was kommt?</div>
+          <div class="field-hint">Führst du die Lage aktiv oder reagierst du nur noch auf das, was kommt?</div>
           <div class="options" data-group="mode" role="radiogroup" aria-label="Handlungsmodus">
             <button class="opt active" data-v="active" aria-pressed="true">Aktiv</button>
             <button class="opt" data-v="strained" aria-pressed="false">Unter Druck</button>
@@ -239,25 +426,24 @@
         </div>
 
         <div class="field" style="margin-bottom:0">
+          <div class="field-num">05 / Signalpunkte</div>
           <div class="field-label">Was bereitet dir gerade Sorgen?</div>
           <div class="field-hint">Wähle alles aus, was dich innerlich beschäftigt.</div>
           <div class="checks" id="chkList">
-            <label class="chk" data-v="finanzamt"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Brief oder Nachfrage vom Finanzamt</label>
-            <label class="chk" data-v="nachzahlung"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Hohe Nachzahlung droht</label>
-            <label class="chk" data-v="belege"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Belege fehlen oder sind ungeordnet</label>
-            <label class="chk" data-v="bwa"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Auswertungen, die du selbst nicht verstehst</label>
-            <label class="chk" data-v="offenePosten"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Offene Posten, die niemand aufklären kann</label>
-            <label class="chk" data-v="lohn"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Lohnabrechnung fühlt sich unsicher an</label>
-            <label class="chk" data-v="liquiditaet"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Liquiditätsdruck nimmt spürbar zu</label>
-            <label class="chk" data-v="kanzlei"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Kanzlei reagiert zu langsam oder gar nicht</label>
-            <label class="chk" data-v="intern"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Interne Buchhaltung ist überfordert</label>
-            <label class="chk" data-v="differenzen"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#1a0e00" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>Zahlen, die sich nicht erklären lassen</label>
+            <label class="chk" data-v="finanzamt"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Brief oder Nachfrage vom Finanzamt</label>
+            <label class="chk" data-v="nachzahlung"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Hohe Nachzahlung droht</label>
+            <label class="chk" data-v="belege"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Belege fehlen oder sind ungeordnet</label>
+            <label class="chk" data-v="bwa"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Auswertungen, die du selbst nicht verstehst</label>
+            <label class="chk" data-v="offenePosten"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Offene Posten, die niemand aufklären kann</label>
+            <label class="chk" data-v="lohn"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Lohnabrechnung fühlt sich unsicher an</label>
+            <label class="chk" data-v="liquiditaet"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Liquiditätsdruck nimmt spürbar zu</label>
+            <label class="chk" data-v="kanzlei"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Kanzlei reagiert zu langsam oder gar nicht</label>
+            <label class="chk" data-v="intern"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Interne Buchhaltung ist überfordert</label>
+            <label class="chk" data-v="differenzen"><input type="checkbox"><span class="chk-box"><svg class="chk-tick" viewBox="0 0 10 10"><polyline points="2,5 4.5,7.5 8,3" stroke="#0a0a0a" stroke-width="1.8" fill="none" stroke-linecap="square"/></svg></span>Zahlen, die sich nicht erklären lassen</label>
           </div>
         </div>
 
-        <button class="btn-calc" id="calcBtn" style="margin-top:24px">
-          Risiko jetzt einschätzen →
-        </button>
+        <button class="btn-calc" id="calcBtn" style="margin-top:28px">Risiko einschätzen</button>
 
       </div>
     </section>
@@ -266,9 +452,9 @@
     <section class="result-card" id="resultCard" aria-live="polite" aria-label="Ergebnis">
 
       <div class="placeholder" id="ph">
-        <div class="ph-icon">⚖</div>
+        <div class="ph-icon">§</div>
         <div class="ph-title">Deine Risikoeinschätzung</div>
-        <p class="ph-text">Fülle die Felder aus und klicke auf „Risiko jetzt einschätzen" — du siehst sofort, wo du wirklich stehst.</p>
+        <p class="ph-text">Fülle die Felder aus und fordere den Befund an. Du siehst sofort, wo du wirklich stehst.</p>
         <div class="ph-skeleton">
           <div class="ph-bar"></div>
           <div class="ph-blocks">
@@ -279,7 +465,6 @@
 
       <div class="result-shown result-hidden" id="res">
 
-        <!-- GAUGE -->
         <div class="gauge-wrap">
           <div class="gauge-label-row">
             <div class="gauge-status" id="rStatus">–</div>
@@ -288,12 +473,12 @@
           <div class="gauge-track">
             <div class="gauge-fill" id="gFill" style="width:0%"></div>
           </div>
-          <div class="gauge-nums"><span>0</span><span>Risiko-Score</span><span>100</span></div>
-          <div class="score-display">Score: <span id="scoreNum">–</span> / 100</div>
+          <div class="gauge-nums"><span>00</span><span>RISIKO-SKALA</span><span>100</span></div>
+          <div class="score-display">SCORE / <span id="scoreNum">–</span> &nbsp;//&nbsp; 100</div>
           <div class="gauge-summary" id="rSummary"></div>
         </div>
 
-        <!-- METRICS -->
+        <div class="metrics-title">Einzelbewertung</div>
         <div class="metrics">
           <div class="metric">
             <div><div class="metric-name">Betriebsprüfungsdruck</div><div class="metric-desc">Wie stark eine Prüfung zur Gefahr wird</div></div>
@@ -308,7 +493,7 @@
             <div class="m-pill" id="mProcess">–</div>
           </div>
           <div class="metric">
-            <div><div class="metric-name">Kontrollverlust-Risiko</div><div class="metric-desc">Führst du die Lage noch — oder übernimmt der Druck?</div></div>
+            <div><div class="metric-name">Kontrollverlust-Risiko</div><div class="metric-desc">Führst du die Lage noch oder übernimmt der Druck?</div></div>
             <div class="m-pill" id="mControl">–</div>
           </div>
           <div class="metric">
@@ -317,28 +502,25 @@
           </div>
         </div>
 
-        <!-- EMOTIONAL BRIDGE -->
         <div class="bridge" id="bridge">
           <div class="bridge-text" id="bridgeText"></div>
         </div>
 
-        <!-- RECOMMENDATION -->
         <div class="rec-box">
-          <div class="rec-title">Nächster Schritt</div>
+          <div class="rec-title">Empfehlung / Nächster Schritt</div>
           <div class="rec-text" id="recText"></div>
         </div>
 
-        <!-- CTA -->
         <div class="cta-block">
-          <h3>Jetzt Klarheit holen — bevor der Druck entsteht.</h3>
+          <h3>Jetzt Klarheit holen, bevor der Druck entsteht.</h3>
           <p>In einem kurzen Erstgespräch erfährst du konkret, wo deine größten Angriffspunkte liegen und was du als erstes tun solltest.</p>
           <a class="btn-cta" href="https://bphotline.zumsande.com/" target="_blank" rel="noopener noreferrer">
-            Kostenloses Erstgespräch sichern →
+            Kostenloses Erstgespräch sichern
           </a>
           <div class="trust-row">
-            <div class="trust-item"><span class="trust-dot"></span>100 % vertraulich</div>
+            <div class="trust-item"><span class="trust-dot"></span>Vertraulich</div>
             <div class="trust-item"><span class="trust-dot"></span>Unverbindlich</div>
-            <div class="trust-item"><span class="trust-dot"></span>Über 15 Jahre Erfahrung</div>
+            <div class="trust-item"><span class="trust-dot"></span>15+ Jahre</div>
           </div>
         </div>
 
@@ -348,12 +530,14 @@
 
   <!-- LEGAL FOOTER -->
   <footer class="legal">
-    <p class="legal-note">
-      Dieser Check dient ausschließlich der unverbindlichen Erstorientierung und stellt keine steuerliche, rechtliche oder betriebswirtschaftliche Beratung dar. Alle Einschätzungen sind symbolisch und ohne Gewähr. Für verbindliche Aussagen wenden Sie sich an einen zugelassenen Steuerberater oder Rechtsanwalt.
-    </p>
-    <div class="legal-links">
-      <a href="https://meet.zumsande.com/impressum/" target="_blank" rel="noopener">Impressum</a>
-      <a href="https://meet.zumsande.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+    <div class="legal-grid">
+      <p class="legal-note">
+        Dieser Check dient ausschließlich der unverbindlichen Erstorientierung und stellt keine steuerliche, rechtliche oder betriebswirtschaftliche Beratung dar. Alle Einschätzungen sind symbolisch und ohne Gewähr. Für verbindliche Aussagen wenden Sie sich an einen zugelassenen Steuerberater oder Rechtsanwalt.
+      </p>
+      <div class="legal-links">
+        <a href="https://meet.zumsande.com/impressum/" target="_blank" rel="noopener">Impressum</a>
+        <a href="https://meet.zumsande.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+      </div>
     </div>
   </footer>
 
@@ -375,7 +559,6 @@
     kanzlei:7,intern:9,differenzen:12
   };
 
-  /* Option buttons */
   document.querySelectorAll(".options").forEach(g=>{
     g.addEventListener("click",e=>{
       const b=e.target.closest(".opt");
@@ -387,7 +570,6 @@
     });
   });
 
-  /* Checkboxes */
   document.querySelectorAll(".chk").forEach(lbl=>{
     lbl.addEventListener("click",()=>{
       const cb=lbl.querySelector("input");
@@ -409,11 +591,10 @@
     const f=getFactors();
     let s=W.audit[S.audit]+W.clarity[S.clarity]+W.bk[S.bk]+W.mode[S.mode];
     s+=f.reduce((a,k)=>a+(FW[k]||0),0);
-    if(S.audit==="announced"&&S.bk==="chaos")     s+=12;
-    if(S.audit==="announced"&&S.clarity==="unclear")s+=10;
-    if(S.mode==="reactive"&&f.length>=3)            s+=8;
-    if(S.clarity==="clear"&&S.bk==="stable"&&S.mode==="active")s-=6;
-    // Minimum 8 — eine ruhige Lage ist nie 0 Risiko
+    if(S.audit==="announced"&&S.bk==="chaos")        s+=12;
+    if(S.audit==="announced"&&S.clarity==="unclear") s+=10;
+    if(S.mode==="reactive"&&f.length>=3)             s+=8;
+    if(S.clarity==="clear"&&S.bk==="stable"&&S.mode==="active") s-=6;
     return Math.max(8,Math.min(100,Math.round(s)));
   }
 
@@ -447,16 +628,14 @@
       rec="Keine weiteren Verzögerungen. Du brauchst eine ehrliche Bestandsaufnahme: Was fehlt, was ist angreifbar, und was muss sofort geordnet werden, bevor jemand von außen die Kontrolle übernimmt.";
     }
 
-    /* Gauge */
     document.getElementById("rStatus").textContent=status;
     const pill=document.getElementById("rPill");
     pill.textContent=pillText;pill.className="gauge-pill "+pillCls(pillLevel);
-    document.getElementById("scoreNum").textContent=sc;
+    document.getElementById("scoreNum").textContent=sc<10?"0"+sc:sc;
     document.getElementById("gFill").style.width=sc+"%";
     document.getElementById("gFill").style.background=gaugeColor;
     document.getElementById("rSummary").textContent=summary;
 
-    /* Metrics */
     const ap=sc<30?["Niedrig","green"]:sc<65?["Mittel","yellow"]:["Hoch","red"];
     const cl=S.clarity==="clear"?["Stark","green"]:S.clarity==="partial"?["Mittel","yellow"]:["Schwach","red"];
     const pr=S.bk==="stable"?["Stabil","green"]:S.bk==="mixed"?["Lückenhaft","yellow"]:["Schwach","red"];
@@ -469,15 +648,11 @@
     setPill("mControl",...ct);
     setPill("mAction",...ac);
 
-    /* Bridge */
     const bridgeEl=document.getElementById("bridge");
     bridgeEl.className="bridge"+(bridgeCls?" "+bridgeCls:"");
     document.getElementById("bridgeText").innerHTML=bridge;
-
-    /* Rec */
     document.getElementById("recText").textContent=rec;
 
-    /* Show */
     document.getElementById("ph").style.display="none";
     document.getElementById("res").classList.remove("result-hidden");
 
